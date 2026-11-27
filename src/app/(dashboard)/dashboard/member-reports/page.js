@@ -367,29 +367,29 @@ export default function MemberReportsPage() {
 
       {/* Share Capital aggregate details summary stats if selected */}
       {reportType === 'share-capital' && reportData?.summary && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="p-3.5 sm:p-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shadow-sm">
             <div>
               <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Active Certificates</span>
               <span className="text-xl font-extrabold text-slate-900 dark:text-white mt-1 block">{reportData.summary.totalCertificates}</span>
             </div>
-            <Award className="w-8 h-8 text-indigo-600 dark:text-indigo-400 opacity-80" />
+            <Award className="w-7 h-7 sm:w-8 sm:h-8 text-indigo-600 dark:text-indigo-400 opacity-80 shrink-0" />
           </div>
 
-          <div className="p-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shadow-sm">
+          <div className="p-3.5 sm:p-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shadow-sm">
             <div>
               <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Total Shares Issued</span>
               <span className="text-xl font-extrabold text-slate-900 dark:text-white mt-1 block">{reportData.summary.totalShares.toLocaleString()}</span>
             </div>
-            <TrendingUp className="w-8 h-8 text-emerald-600 dark:text-emerald-400 opacity-80" />
+            <TrendingUp className="w-7 h-7 sm:w-8 sm:h-8 text-emerald-600 dark:text-emerald-400 opacity-80 shrink-0" />
           </div>
 
-          <div className="p-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shadow-sm">
+          <div className="p-3.5 sm:p-5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between shadow-sm">
             <div>
               <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Total Share Capital Value</span>
               <span className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 block">₹{reportData.summary.totalAmount.toLocaleString()}</span>
             </div>
-            <Percent className="w-8 h-8 text-indigo-600 dark:text-indigo-400 opacity-80" />
+            <Percent className="w-7 h-7 sm:w-8 sm:h-8 text-indigo-600 dark:text-indigo-400 opacity-80 shrink-0" />
           </div>
         </div>
       )}

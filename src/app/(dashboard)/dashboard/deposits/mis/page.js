@@ -172,17 +172,19 @@ export default function MISAccountsPage() {
       )}
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <input type="text" placeholder="Search MIS accounts..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400" id="mis-search" />
+          <input type="text" placeholder="Search MIS accounts..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-9 pr-3 py-2 sm:py-2.5 text-xs border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400" id="mis-search" />
         </div>
-        {['', 'active', 'matured', 'closed'].map(s => (
-          <button key={s || 'all'} onClick={() => setFilterStatus(s)} className={`px-3 py-2 text-xs font-bold rounded-xl border transition-all ${filterStatus === s ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 text-slate-600 border-slate-200 dark:border-slate-700'}`}>
-            {s ? s.charAt(0).toUpperCase() + s.slice(1) : 'All'}
-          </button>
-        ))}
-        <button onClick={fetchAccounts} className="px-3 py-2 text-slate-500 hover:text-indigo-600 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900"><RefreshCcw className="w-4 h-4" /></button>
+        <div className="flex flex-wrap items-center gap-2">
+          {['', 'active', 'matured', 'closed'].map(s => (
+            <button key={s || 'all'} onClick={() => setFilterStatus(s)} className={`px-3 py-1.5 sm:py-2 text-xs font-bold rounded-xl border transition-all whitespace-nowrap ${filterStatus === s ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 text-slate-600 border-slate-200 dark:border-slate-700'}`}>
+              {s ? s.charAt(0).toUpperCase() + s.slice(1) : 'All'}
+            </button>
+          ))}
+          <button onClick={fetchAccounts} className="px-3 py-1.5 sm:py-2 text-slate-500 hover:text-indigo-600 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900"><RefreshCcw className="w-4 h-4" /></button>
+        </div>
       </div>
 
       {/* Accounts List */}
@@ -202,21 +204,21 @@ export default function MISAccountsPage() {
             const isPayoutDue = acct.status === 'active' && acct.nextPayoutDate && new Date(acct.nextPayoutDate) <= new Date();
             return (
               <CardWrapper key={acct._id} className={`p-0 overflow-hidden ${isPayoutDue ? 'ring-2 ring-amber-400' : ''}`}>
-                <div className="flex items-center justify-between px-5 py-4 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all" onClick={() => setExpandedId(isExpanded ? null : acct._id)}>
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center">
-                      <PiggyBank className="w-5 h-5" />
+                <div className="flex items-center justify-between gap-3 px-3.5 py-3 sm:px-5 sm:py-4 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all" onClick={() => setExpandedId(isExpanded ? null : acct._id)}>
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center shrink-0">
+                      <PiggyBank className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-sm font-extrabold text-slate-900 dark:text-white">{acct.misAccountNo}</span>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">{acct.misAccountNo}</span>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-lg border ${statusColors[acct.status] || 'bg-slate-100'}`}>{acct.status}</span>
                         {isPayoutDue && <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg border bg-amber-50 text-amber-700 border-amber-200 animate-pulse">Payout Due</span>}
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5">{acct.memberId?.fullName || 'N/A'} • Principal {formatCurrency(acct.principalAmount)} • Monthly: {formatCurrency(acct.monthlyInterestAmount)}</p>
+                      <p className="text-xs text-slate-500 mt-0.5 truncate">{acct.memberId?.fullName || 'N/A'} • Principal {formatCurrency(acct.principalAmount)} • Monthly: {formatCurrency(acct.monthlyInterestAmount)}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-4 sm:gap-6 shrink-0">
                     <div className="text-right hidden md:block">
                       <p className="text-sm font-extrabold text-amber-600">{formatCurrency(acct.monthlyInterestAmount)}</p>
                       <p className="text-[10px] text-slate-400">Monthly Investment</p>
@@ -229,8 +231,8 @@ export default function MISAccountsPage() {
                   </div>
                 </div>
                 {isExpanded && (
-                  <div className="px-5 pb-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-4">
+                  <div className="px-3.5 pb-4 sm:px-5 sm:pb-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 py-3.5 sm:py-4">
                       {[
                         { label: 'Interest Rate', value: `${acct.interestRate}% p.a.` },
                         { label: 'Start Date', value: formatDate(acct.startDate) },

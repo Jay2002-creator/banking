@@ -88,7 +88,7 @@ export function DataTable({
             <tr className="bg-slate-50/75 dark:bg-slate-900/30 border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 select-none">
               {/* Checkbox column for bulk operations */}
               {selectable && (
-                <th className="px-6 py-4 w-12 text-center align-middle">
+                <th className="px-3 py-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 w-10 sm:w-12 text-center align-middle">
                   <input
                     type="checkbox"
                     checked={isAllSelected}
@@ -109,7 +109,7 @@ export function DataTable({
                   <th
                     key={`col-header-${col.header || idx}`}
                     onClick={() => canSort && handleSortClick(col)}
-                    className={`px-6 py-4 font-bold ${col.headerClassName || ''} ${
+                    className={`px-3 py-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 font-bold whitespace-nowrap ${col.headerClassName || ''} ${
                       canSort ? 'cursor-pointer hover:bg-slate-100/50 dark:hover:bg-slate-850/40 select-none' : ''
                     }`}
                     style={{ width: col.width }}
@@ -165,7 +165,7 @@ export function DataTable({
                   >
                     {/* Row Checkbox */}
                     {selectable && (
-                      <td className="px-6 py-4 text-center align-middle w-12" onClick={(e) => e.stopPropagation()}>
+                      <td className="px-3 py-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 text-center align-middle w-10 sm:w-12" onClick={(e) => e.stopPropagation()}>
                         <input
                           type="checkbox"
                           checked={isSelected}
@@ -180,7 +180,7 @@ export function DataTable({
                       return (
                         <td
                           key={`row-cell-${col.header || colIdx}`}
-                          className={`px-6 py-4 align-middle whitespace-nowrap ${col.className || ''}`}
+                          className={`px-3 py-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 align-middle whitespace-nowrap ${col.className || ''}`}
                         >
                           {col.cell ? col.cell({ row, value: cellVal, index: rowIdx }) : cellVal}
                         </td>

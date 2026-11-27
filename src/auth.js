@@ -1,6 +1,7 @@
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
+import mongoose from 'mongoose';
 import { headers } from 'next/headers';
 
 import { authConfig } from './auth.config.js';

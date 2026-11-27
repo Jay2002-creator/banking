@@ -58,7 +58,7 @@ export default function DashboardLayout({ children }) {
           theme={theme}
           setTheme={handleThemeChange}
         />
-        <main className="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto animate-in fade-in duration-300">
+        <main className="flex-1 p-3 sm:p-5 md:p-8 max-w-7xl w-full mx-auto animate-in fade-in duration-300">
           {children}
         </main>
       </div>

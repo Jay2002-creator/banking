@@ -36,6 +36,10 @@ export default function MemberLayout({ children }) {
 
     setTheme(initialTheme);
     document.documentElement.classList.toggle('dark', initialTheme === 'dark');
+
+    if (window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
   }, []);
 
   const toggleTheme = () => {
@@ -73,11 +77,19 @@ export default function MemberLayout({ children }) {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-200 flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-200 flex relative">
+      {/* Translucent backdrop overlay for mobile viewports */}
+      {sidebarOpen && (
+        <div
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-sm lg:hidden transition-opacity duration-300 cursor-pointer"
+        />
+      )}
+
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen transition-all duration-300 border-r border-slate-200/90 dark:border-slate-800/80 bg-slate-950 text-slate-400 flex flex-col ${
-          sidebarOpen ? 'w-64' : 'w-20'
+        className={`fixed top-0 left-0 z-40 h-screen transition-all duration-300 border-r border-slate-200/90 dark:border-slate-800/80 bg-slate-950 text-slate-400 flex flex-col lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0 lg:w-20'
         }`}
       >
         {/* Brand Logotype */}
@@ -112,6 +124,11 @@ export default function MemberLayout({ children }) {
               <Link
                 key={item.label}
                 href={item.href}
+                onClick={() => {
+                  if (window.innerWidth < 1024) {
+                    setSidebarOpen(false);
+                  }
+                }}
                 className={`flex items-center gap-3 px-3 py-2.5 text-xs font-semibold rounded-xl transition-all duration-150 relative group ${
                   isActive
                     ? 'bg-indigo-650 text-white shadow-md shadow-indigo-650/20'
@@ -148,11 +165,11 @@ export default function MemberLayout({ children }) {
       {/* Main Content Area */}
       <div
         className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${
-          sidebarOpen ? 'pl-64' : 'pl-20'
-        }`}
+          sidebarOpen ? 'lg:pl-64' : 'lg:pl-20'
+        } pl-0`}
       >
         {/* Header Panel */}
-        <header className="sticky top-0 z-30 flex items-center justify-between w-full h-16 px-6 bg-white dark:bg-slate-950 border-b border-slate-200/90 dark:border-slate-800/80 transition-colors duration-200">
+        <header className="sticky top-0 z-30 flex items-center justify-between w-full h-16 px-3 sm:px-6 bg-white dark:bg-slate-950 border-b border-slate-200/90 dark:border-slate-800/80 transition-colors duration-200">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -194,7 +211,7 @@ export default function MemberLayout({ children }) {
         </header>
 
         {/* Dynamic Inner views */}
-        <main className="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto animate-in fade-in duration-300">
+        <main className="flex-1 p-3 sm:p-5 md:p-8 max-w-7xl w-full mx-auto animate-in fade-in duration-300">
           {children}
         </main>
       </div>

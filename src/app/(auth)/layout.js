@@ -49,10 +49,10 @@ export default function AuthLayout({ children }) {
       </div>
 
       {/* Inputs card layout (centered) */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
-        <div className="w-full max-w-md bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800/80 shadow-xl rounded-2xl p-8 sm:p-10 transition-all animate-in fade-in zoom-in-95 duration-300">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8 lg:p-12 bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
+        <div className="w-full max-w-md bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800/80 shadow-xl rounded-2xl p-5 sm:p-8 md:p-10 transition-all animate-in fade-in zoom-in-95 duration-300">
           {/* Logo indicator shown only on mobile screen widths */}
-          <div className="flex flex-col items-center justify-center lg:hidden mb-8 text-center select-none animate-in slide-in-from-top duration-300">
+          <div className="flex flex-col items-center justify-center lg:hidden mb-6 sm:mb-8 text-center select-none animate-in slide-in-from-top duration-300">
             <Image
               src="/app-icon.png"
               alt="NCS Logo"

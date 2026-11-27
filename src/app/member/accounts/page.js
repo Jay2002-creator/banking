@@ -138,7 +138,7 @@ export default function MemberAccounts() {
         <div className="space-y-6">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">My Savings Accounts</h2>
           {accounts.length === 0 ? (
-            <div className="bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="bg-white dark:bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
               <p className="text-xs text-slate-500">No active savings accounts found for this member.</p>
             </div>
           ) : (
@@ -146,7 +146,7 @@ export default function MemberAccounts() {
               <button
                 key={acc._id}
                 onClick={() => setSelectedAcc(acc)}
-                className={`w-full text-left p-6 rounded-2xl border transition-all duration-200 ${
+                className={`w-full text-left p-4 sm:p-6 rounded-2xl border transition-all duration-200 ${
                   selectedAcc?._id === acc._id
                     ? 'bg-slate-950 border-indigo-600 text-white dark:bg-indigo-950/20'
                     : 'bg-white dark:bg-slate-950 border-slate-200/80 dark:border-slate-800/60 text-slate-900 dark:text-slate-100 hover:border-slate-300'
@@ -178,7 +178,7 @@ export default function MemberAccounts() {
 
           {/* Statement download Request Box */}
           {selectedAcc && (
-            <div className="bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm">
+            <div className="bg-white dark:bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">Request Statement</h3>
               <form onSubmit={handleGenerateStatement} className="space-y-4">
                 <div>
@@ -245,8 +245,8 @@ export default function MemberAccounts() {
         {/* Right Side: Passbook ledger list */}
         <div className="lg:col-span-2">
           <div className="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm overflow-hidden">
-            <div className="px-6 py-5 border-b border-slate-250/50 dark:border-slate-800/60 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Running Ledger Book</h3>
+            <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-250/50 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Running Ledger Book</h3>
               <span className="text-[10px] font-bold font-mono text-slate-400">{selectedAcc?.accountNo}</span>
             </div>
 

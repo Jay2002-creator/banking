@@ -541,27 +541,27 @@ export default function MemberDetailPage() {
   const profilePhotoUrl = uploadedPhoto?.cloudinaryUrl || member.photoUrl;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Top action header bar */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <button
           onClick={() => router.push('/dashboard/members')}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-950 text-slate-650 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 rounded-xl transition-all text-xs font-bold cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 bg-white dark:bg-slate-950 text-slate-650 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 rounded-xl transition-all text-xs font-bold cursor-pointer whitespace-nowrap"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           Back to Directory
         </button>
 
-        <div className="flex gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <button
             onClick={() => setKycStatusOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 text-slate-700 dark:text-slate-350 hover:bg-slate-50 transition-all text-xs font-bold rounded-xl cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 text-slate-700 dark:text-slate-350 hover:bg-slate-50 transition-all text-xs font-bold rounded-xl cursor-pointer whitespace-nowrap"
           >
             Audit KYC Status
           </button>
           <button
             onClick={() => setLifecycleStatusOpen(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-indigo-650 hover:bg-indigo-700 text-white transition-all text-xs font-bold rounded-xl cursor-pointer shadow-md shadow-indigo-650/15"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 bg-indigo-650 hover:bg-indigo-700 text-white transition-all text-xs font-bold rounded-xl cursor-pointer shadow-md shadow-indigo-650/15 whitespace-nowrap"
           >
             Modify Account Status
           </button>
@@ -569,25 +569,25 @@ export default function MemberDetailPage() {
       </div>
 
       {/* Member Hero Summary Block */}
-      <CardWrapper className="p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4.5">
+      <CardWrapper className="p-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-start sm:items-center gap-3.5 sm:gap-4.5 min-w-0">
             {profilePhotoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={profilePhotoUrl}
                 alt={`${member.fullName} passport photo`}
-                className="w-14 h-14 rounded-2xl object-cover shadow-inner border border-indigo-100 dark:border-indigo-900/20 bg-slate-100"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover shadow-inner border border-indigo-100 dark:border-indigo-900/20 bg-slate-100 shrink-0"
               />
             ) : (
-              <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-xl uppercase shadow-inner border border-indigo-100 dark:border-indigo-900/20">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-lg sm:text-xl uppercase shadow-inner border border-indigo-100 dark:border-indigo-900/20 shrink-0">
                 {member.fullName.charAt(0)}
               </div>
             )}
-            <div>
-              <div className="flex items-center gap-3">
-                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{member.fullName}</h2>
-                <span className="font-mono text-xs font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 px-2.5 py-0.5 rounded-lg border border-indigo-100 dark:border-indigo-900/10">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight">{member.fullName}</h2>
+                <span className="font-mono text-xs font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 px-2.5 py-0.5 rounded-lg border border-indigo-100 dark:border-indigo-900/10 whitespace-nowrap shrink-0">
                   {member.memberNo}
                 </span>
               </div>
@@ -613,7 +613,7 @@ export default function MemberDetailPage() {
       </CardWrapper>
 
       {/* Profile detail Tab Navigation */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto gap-2 no-scrollbar">
+      <div className="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto gap-1 sm:gap-2 no-scrollbar">
         {[
           { id: 'details', label: 'Basic Profile', icon: User },
           { id: 'nominees', label: 'Nominee Allocations', icon: Users },
@@ -631,7 +631,7 @@ export default function MemberDetailPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4.5 py-3 text-xs font-bold border-b-2 cursor-pointer transition-all whitespace-nowrap outline-none ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-3 py-2.5 sm:px-4.5 sm:py-3 text-xs font-bold border-b-2 cursor-pointer transition-all whitespace-nowrap outline-none ${
                 isSelected 
                   ? 'border-indigo-650 text-indigo-650 dark:text-indigo-400 font-extrabold' 
                   : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-350'
@@ -648,10 +648,10 @@ export default function MemberDetailPage() {
 
       {/* 1. Basic Profile Tab */}
       {activeTab === 'details' && (
-        <CardWrapper className="p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/60 pb-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-              <User className="w-4 h-4 text-indigo-650" />
+        <CardWrapper className="p-6 space-y-4 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 dark:border-slate-800/60 pb-3">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+              <User className="w-4 h-4 text-indigo-650 shrink-0" />
               Demographic Profile
             </h3>
             <button
@@ -659,7 +659,7 @@ export default function MemberDetailPage() {
                 setIsEditingDetails(!isEditingDetails);
                 setEditFormData(member);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-650 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-650 cursor-pointer whitespace-nowrap"
             >
               {isEditingDetails ? <X className="w-3.5 h-3.5" /> : <Edit className="w-3.5 h-3.5" />}
               {isEditingDetails ? 'Cancel Edit' : 'Edit Profile'}
@@ -674,7 +674,7 @@ export default function MemberDetailPage() {
           )}
 
           {!isEditingDetails ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
               <div>
                 <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Member Code</span>
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">{member.memberNo}</span>
@@ -1041,10 +1041,10 @@ export default function MemberDetailPage() {
 
       {/* 2. Nominee Allocations Tab */}
       {activeTab === 'nominees' && (
-        <CardWrapper className="p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-              <Users className="w-4 h-4 text-indigo-650" />
+        <CardWrapper className="p-6 space-y-4 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+              <Users className="w-4 h-4 text-indigo-650 shrink-0" />
               Nominees Registry
             </h3>
             {!isEditingNominees ? (
@@ -1053,22 +1053,22 @@ export default function MemberDetailPage() {
                   setIsEditingNominees(true);
                   setNomineesForm(nominees.length > 0 ? nominees : [{ fullName: '', relationship: '', dateOfBirth: '', mobile: '', aadhaarNumber: '', address: '', sharePercentage: 100, isPrimary: true }]);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-650 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-650 cursor-pointer whitespace-nowrap"
               >
                 <Edit className="w-3.5 h-3.5" />
                 Manage Nominees
               </button>
             ) : (
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   onClick={handleAddNomineeField}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-indigo-600 hover:bg-indigo-50"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-indigo-600 hover:bg-indigo-50 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Nominee
                 </button>
                 <button
                   onClick={() => setIsEditingNominees(false)}
-                  className="px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100"
+                  className="px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 whitespace-nowrap"
                 >
                   Cancel
                 </button>
@@ -1378,9 +1378,9 @@ export default function MemberDetailPage() {
 
       {/* 4. Share Capital Tab */}
       {activeTab === 'shares' && (
-        <div className="space-y-6">
-          <div className="flex justify-between items-center">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="flex flex-wrap justify-between items-center gap-2.5">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
               Share Certificates & Ledgers
             </h3>
             <button
@@ -1393,13 +1393,13 @@ export default function MemberDetailPage() {
                 setShareError(null);
                 setSharePurchaseOpen(true);
               }}
-              className="flex items-center gap-1.5 px-4 py-2 bg-indigo-650 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 bg-indigo-650 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow cursor-pointer whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" /> Purchase Shares
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {/* Share Certificate Registry */}
             <CardWrapper className="p-6">
               <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wide border-b border-slate-100 dark:border-slate-800 pb-2 mb-4">
@@ -1495,15 +1495,15 @@ export default function MemberDetailPage() {
 
       {/* 6. Savings & Current Accounts */}
       {activeTab === 'accounts' && (
-        <CardWrapper className="p-6 space-y-6">
-          <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800/60 pb-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-indigo-650" />
+        <CardWrapper className="p-6 space-y-4 sm:space-y-6">
+          <div className="flex flex-wrap justify-between items-center gap-2.5 border-b border-slate-100 dark:border-slate-800/60 pb-3">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+              <CheckCircle className="w-4 h-4 text-indigo-650 shrink-0" />
               Savings & Deposits Accounts
             </h3>
             <button
               onClick={() => router.push(`/dashboard/savings-accounts/open?memberId=${id}`)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-650 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl cursor-pointer shadow-md shadow-indigo-650/15"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-650 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl cursor-pointer shadow-md shadow-indigo-650/15 whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               Open Savings Account
@@ -1556,17 +1556,17 @@ export default function MemberDetailPage() {
 
       {/* 7. Loans & Deposit Schemes */}
       {activeTab === 'loans' && (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {/* Applications list */}
           <CardWrapper className="p-6 space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800/60 pb-3">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-indigo-650" />
+            <div className="flex flex-wrap justify-between items-center gap-2.5 border-b border-slate-100 dark:border-slate-800/60 pb-3">
+              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-indigo-650 shrink-0" />
                 Loan Applications
               </h3>
               <button
                 onClick={() => router.push(`/dashboard/loans/applications/new?memberId=${id}`)}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-650 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl cursor-pointer shadow-md shadow-indigo-650/15"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-650 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl cursor-pointer shadow-md shadow-indigo-650/15 whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Apply for Loan
@@ -1898,14 +1898,14 @@ export default function MemberDetailPage() {
 
       {/* Deposits Tab */}
       {activeTab === 'deposits' && (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {depositsLoading ? (
             <div className="py-20 flex justify-center"><LoadingSpinner size="lg" /></div>
           ) : (
             <>
               {/* RD Accounts */}
               <CardWrapper className="p-5">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <CalendarClock className="w-4 h-4 text-blue-500" /> Recurring Deposits ({deposits.rd.length})
                   </h3>
@@ -1918,7 +1918,7 @@ export default function MemberDetailPage() {
                 ) : (
                   <div className="space-y-2">
                     {deposits.rd.map(acct => (
-                      <div key={acct._id} className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                      <div key={acct._id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
                         <div>
                           <span className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">{acct.rdAccountNo}</span>
                           <span className="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">{acct.status}</span>
@@ -1936,7 +1936,7 @@ export default function MemberDetailPage() {
 
               {/* FD Accounts */}
               <CardWrapper className="p-5">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-500" /> Fixed Deposits ({deposits.fd.length})
                   </h3>
@@ -1949,7 +1949,7 @@ export default function MemberDetailPage() {
                 ) : (
                   <div className="space-y-2">
                     {deposits.fd.map(acct => (
-                      <div key={acct._id} className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                      <div key={acct._id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
                         <div>
                           <span className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">{acct.fdAccountNo}</span>
                           <span className="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">{acct.status}</span>
@@ -1967,7 +1967,7 @@ export default function MemberDetailPage() {
 
               {/* DDS Accounts */}
               <CardWrapper className="p-5">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Coins className="w-4 h-4 text-violet-500" /> Daily Deposits ({deposits.dds.length})
                   </h3>
@@ -1980,7 +1980,7 @@ export default function MemberDetailPage() {
                 ) : (
                   <div className="space-y-2">
                     {deposits.dds.map(acct => (
-                      <div key={acct._id} className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                      <div key={acct._id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
                         <div>
                           <span className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">{acct.ddsAccountNo}</span>
                           <span className="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-violet-50 text-violet-700 border border-violet-200">{acct.status}</span>
@@ -1998,7 +1998,7 @@ export default function MemberDetailPage() {
 
               {/* MIS Accounts */}
               <CardWrapper className="p-5">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <PiggyBank className="w-4 h-4 text-amber-500" /> Monthly Investment Scheme ({deposits.mis.length})
                   </h3>
@@ -2011,7 +2011,7 @@ export default function MemberDetailPage() {
                 ) : (
                   <div className="space-y-2">
                     {deposits.mis.map(acct => (
-                      <div key={acct._id} className="flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                      <div key={acct._id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
                         <div>
                           <span className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">{acct.misAccountNo}</span>
                           <span className="ml-2 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">{acct.status}</span>

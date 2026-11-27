@@ -359,18 +359,18 @@ export default function SavingsWithdrawalPage() {
           </CardWrapper>
 
           {/* Submit Actions */}
-          <div className="flex justify-end gap-3">
+          <div className="flex flex-wrap justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => router.push('/dashboard/savings-accounts')}
-              className="px-6 py-2.5 text-xs font-bold bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 rounded-xl transition-all cursor-pointer shadow-sm hover:bg-slate-50 dark:hover:bg-slate-900"
+              className="btn btn-outline"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-bold bg-indigo-650 hover:bg-indigo-700 text-white rounded-xl transition-all cursor-pointer shadow-sm shadow-indigo-650/15 disabled:opacity-50"
+              className="btn btn-primary"
             >
               <Save className="w-4 h-4" />
               {loading ? 'Submitting...' : 'Post Withdrawal'}

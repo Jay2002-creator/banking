@@ -451,7 +451,7 @@ export default function UsersPage() {
 
       {/* Table Container */}
       <div className="border border-slate-200/90 dark:border-slate-800/80 rounded-2xl bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
-        <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/60">
+        <div className="p-3.5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-100 dark:border-slate-800/60">
           <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Employee List</h3>
           <SearchInput
             value={search}

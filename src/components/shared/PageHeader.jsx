@@ -26,17 +26,17 @@ export function PageHeader({
 
   return (
     <div
-      className={`flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800/60 mb-6 ${className}`}
+      className={`flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4 pb-3.5 sm:pb-5 border-b border-slate-100 dark:border-slate-800/60 mb-4 sm:mb-6 ${className}`}
     >
-      <div>
+      <div className="min-w-0">
         {/* Navigation Breadcrumb Trail */}
         {breadcrumbs.length > 0 && (
-          <nav className="flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500 mb-2" aria-label="Breadcrumb">
+          <nav className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500 mb-1.5 sm:mb-2" aria-label="Breadcrumb">
             {breadcrumbs.map((crumb, idx) => {
               const isLast = idx === breadcrumbs.length - 1;
               return (
                 <React.Fragment key={`crumb-${idx}`}>
-                  {idx > 0 && <ChevronRight className="w-3.5 h-3.5" />}
+                  {idx > 0 && <ChevronRight className="w-3.5 h-3.5 shrink-0" />}
                   {isLast || !crumb.href ? (
                     <span className="font-semibold text-slate-700 dark:text-slate-350">{crumb.label}</span>
                   ) : (
@@ -53,7 +53,7 @@ export function PageHeader({
           </nav>
         )}
 
-        <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <h1 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           {title}
         </h1>
         {subtitle && (
@@ -64,7 +64,7 @@ export function PageHeader({
       </div>
 
       {headerAction && (
-        <div className="flex items-center gap-3 shrink-0 self-start md:self-center">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0 self-start md:self-center">
           {headerAction}
         </div>
       )}

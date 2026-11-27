@@ -51,7 +51,7 @@ export function Modal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 transition-all duration-300 ${
         isOpen ? 'visible pointer-events-auto' : 'invisible pointer-events-none'
       }`}
     >
@@ -71,8 +71,8 @@ export function Modal({
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800/60">
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-100 dark:border-slate-800/60">
+          <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate">
             {title}
           </h3>
           <button
@@ -85,7 +85,7 @@ export function Modal({
           </button>
         </div>
 
-        <div className="px-6 py-5 max-h-[75vh] overflow-y-auto">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-5 max-h-[82vh] sm:max-h-[75vh] overflow-y-auto">
           {children}
         </div>
       </div>

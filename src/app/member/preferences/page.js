@@ -102,14 +102,14 @@ export default function MemberPreferences() {
         </div>
       )}
 
-      <form onSubmit={handleSave} className="space-y-8">
+      <form onSubmit={handleSave} className="space-y-5 sm:space-y-8">
         {/* Section 1: Channels */}
         <div className="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm overflow-hidden">
-          <div className="px-6 py-5 border-b border-slate-250/50 dark:border-slate-800/60">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Notification Channels</h3>
+          <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-250/50 dark:border-slate-800/60">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Notification Channels</h3>
           </div>
           
-          <div className="p-6 space-y-6">
+          <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
             {/* SMS Toggle */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -186,11 +186,11 @@ export default function MemberPreferences() {
 
         {/* Section 2: Alert Categories */}
         <div className="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm overflow-hidden">
-          <div className="px-6 py-5 border-b border-slate-250/50 dark:border-slate-800/60">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Alert Triggers</h3>
+          <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-250/50 dark:border-slate-800/60">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Alert Triggers</h3>
           </div>
 
-          <div className="p-6 space-y-6">
+          <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
             {/* Transaction Alerts */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -268,7 +268,7 @@ export default function MemberPreferences() {
         <button
           type="submit"
           disabled={saving}
-          className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-750 text-white rounded-xl text-xs font-bold transition-all shadow-md shrink-0 cursor-pointer disabled:opacity-50"
+          className="px-4 py-2 sm:px-6 sm:py-2.5 bg-indigo-600 hover:bg-indigo-750 text-white rounded-xl text-xs font-bold transition-all shadow-md shrink-0 cursor-pointer disabled:opacity-50"
         >
           {saving ? 'Saving changes...' : 'Save Preferences'}
         </button>

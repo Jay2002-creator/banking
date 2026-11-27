@@ -111,7 +111,7 @@ export default function MemberLoans() {
         <div className="space-y-6">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">My Loan Portfolios</h2>
           {loans.length === 0 ? (
-            <div className="bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="bg-white dark:bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
               <p className="text-xs text-slate-500">No active loans found for this member profile.</p>
             </div>
           ) : (
@@ -119,7 +119,7 @@ export default function MemberLoans() {
               <button
                 key={ln._id}
                 onClick={() => setSelectedLoanId(ln._id)}
-                className={`w-full text-left p-6 rounded-2xl border transition-all duration-200 ${
+                className={`w-full text-left p-4 sm:p-6 rounded-2xl border transition-all duration-200 ${
                   selectedLoanId === ln._id
                     ? 'bg-slate-950 border-indigo-600 text-white dark:bg-indigo-950/20'
                     : 'bg-white dark:bg-slate-950 border-slate-200/80 dark:border-slate-800/60 text-slate-900 dark:text-slate-100 hover:border-slate-300'
@@ -151,7 +151,7 @@ export default function MemberLoans() {
 
           {/* Statement generators */}
           {selectedLoanId && (
-            <div className="bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm space-y-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Repayment Statement</h3>
               <div className="grid grid-cols-2 gap-3">
                 <button
@@ -204,9 +204,9 @@ export default function MemberLoans() {
               <p className="text-xs text-slate-500">Select a loan portfolio from the list to inspect schedules.</p>
             </div>
           ) : (
-            <div className="space-y-8">
+            <div className="space-y-5 sm:space-y-8">
               {/* Summary details */}
-              <div className="bg-white dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="bg-white dark:bg-slate-950 p-4 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
                 <div>
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Outstanding Balance</p>
                   <p className="text-base font-bold text-slate-800 dark:text-white mt-1">
@@ -235,45 +235,45 @@ export default function MemberLoans() {
 
               {/* Installment Schedule Table */}
               <div className="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm overflow-hidden">
-                <div className="px-6 py-5 border-b border-slate-250/50 dark:border-slate-800/60">
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">EMI Amortization Schedule</h3>
+                <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-250/50 dark:border-slate-800/60">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">EMI Amortization Schedule</h3>
                 </div>
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-50/50 dark:bg-slate-900/40 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-850">
-                        <th className="px-6 py-4">Installment</th>
-                        <th className="px-6 py-4">Due Date</th>
-                        <th className="px-6 py-4 text-right">Principal</th>
-                        <th className="px-6 py-4 text-right">Interest</th>
-                        <th className="px-6 py-4 text-right">Total Due</th>
-                        <th className="px-6 py-4 text-right">Paid Amount</th>
-                        <th className="px-6 py-4 text-center">Status</th>
+                        <th className="px-3.5 py-3 sm:px-6 sm:py-4">Installment</th>
+                        <th className="px-3.5 py-3 sm:px-6 sm:py-4">Due Date</th>
+                        <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-right">Principal</th>
+                        <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-right">Interest</th>
+                        <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-right">Total Due</th>
+                        <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-right">Paid Amount</th>
+                        <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-center">Status</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-900 text-xs">
                       {loanDetail.schedule?.map((item) => (
                         <tr key={item._id} className="hover:bg-slate-50/40 dark:hover:bg-slate-900/10">
-                          <td className="px-6 py-4 font-bold text-slate-800 dark:text-slate-200">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 font-bold text-slate-800 dark:text-slate-200">
                             #{item.installmentNo}
                           </td>
-                          <td className="px-6 py-4 text-slate-550 dark:text-slate-400 font-semibold">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-slate-550 dark:text-slate-400 font-semibold">
                             {new Date(item.dueDate).toLocaleDateString('en-IN')}
                           </td>
-                          <td className="px-6 py-4 text-right text-slate-700 dark:text-slate-350">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-right text-slate-700 dark:text-slate-350">
                             {formatCurrency(item.principalDue)}
                           </td>
-                          <td className="px-6 py-4 text-right text-slate-700 dark:text-slate-350">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-right text-slate-700 dark:text-slate-350">
                             {formatCurrency(item.interestDue)}
                           </td>
-                          <td className="px-6 py-4 text-right font-bold text-slate-900 dark:text-white">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-right font-bold text-slate-900 dark:text-white">
                             {formatCurrency(item.totalDue)}
                           </td>
-                          <td className="px-6 py-4 text-right text-slate-750 dark:text-slate-350 font-bold">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-right text-slate-750 dark:text-slate-350 font-bold">
                             {formatCurrency(item.paidAmount)}
                           </td>
-                          <td className="px-6 py-4 text-center">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-center">
                             <span className={`text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                               item.paymentStatus === 'paid'
                                 ? 'bg-emerald-500/10 text-emerald-450'

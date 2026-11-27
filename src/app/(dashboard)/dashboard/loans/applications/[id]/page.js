@@ -59,25 +59,28 @@ export default function LoanApplicationDetailPage({ params }) {
   const COLLATERAL_ICONS = { property: Home, vehicle: Car, gold: Gem };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <button onClick={() => router.back()} className="p-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 rounded-xl cursor-pointer text-slate-650"><ArrowLeft className="w-4 h-4" /></button>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-start gap-2.5 sm:gap-3">
+        <button onClick={() => router.back()} className="p-2 mt-0.5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 rounded-xl cursor-pointer text-slate-650 shrink-0"><ArrowLeft className="w-4 h-4" /></button>
         <PageHeader
+          className="flex-1 min-w-0 mb-0 pb-3"
           title={`Application — ${app.applicationNo}`}
           subtitle={`${app.memberId?.fullName} · ${app.loanProductId?.productName}`}
           breadcrumbs={[{ label: 'Applications', href: '/dashboard/loans/applications' }, { label: app.applicationNo, href: '#' }]}
+          action={
+            <div className="flex flex-wrap gap-2">
+              {app.applicationStatus === 'submitted' && (
+                <button onClick={() => action(`/api/loan-applications/${id}`, 'PUT', { applicationStatus: 'under_review' }, 'Marked under review')} className="px-3 py-1.5 sm:py-2 text-xs font-bold border border-amber-300 text-amber-700 hover:bg-amber-50 rounded-xl cursor-pointer whitespace-nowrap">Mark Under Review</button>
+              )}
+              {canApprove && (
+                <>
+                  <button onClick={() => { setApproveForm({ approvedAmount: app.requestedAmount, approvedTenure: app.requestedTenureMonths, remarks: '' }); setApproveModal(true); }} className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl cursor-pointer whitespace-nowrap"><CheckCircle2 className="w-3.5 h-3.5" /> Approve</button>
+                  <button onClick={() => setRejectModal(true)} className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-xl cursor-pointer whitespace-nowrap"><XCircle className="w-3.5 h-3.5" /> Reject</button>
+                </>
+              )}
+            </div>
+          }
         />
-        <div className="ml-auto flex gap-2">
-          {app.applicationStatus === 'submitted' && (
-            <button onClick={() => action(`/api/loan-applications/${id}`, 'PUT', { applicationStatus: 'under_review' }, 'Marked under review')} className="px-3 py-2 text-[11px] font-bold border border-amber-300 text-amber-700 hover:bg-amber-50 rounded-xl cursor-pointer">Mark Under Review</button>
-          )}
-          {canApprove && (
-            <>
-              <button onClick={() => { setApproveForm({ approvedAmount: app.requestedAmount, approvedTenure: app.requestedTenureMonths, remarks: '' }); setApproveModal(true); }} className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl cursor-pointer"><CheckCircle2 className="w-3.5 h-3.5" /> Approve</button>
-              <button onClick={() => setRejectModal(true)} className="flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-xl cursor-pointer"><XCircle className="w-3.5 h-3.5" /> Reject</button>
-            </>
-          )}
-        </div>
       </div>
 
       {error && <div className="px-4 py-2.5 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 rounded-xl text-rose-700 text-xs font-semibold">{error}</div>}
@@ -120,12 +123,12 @@ export default function LoanApplicationDetailPage({ params }) {
               ))}
             </div>
             {canApprove && (
-              <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-900 grid grid-cols-4 gap-2">
+              <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-900 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
                 <input placeholder="Name *" className={inputCls} value={newGuarantor.name} onChange={(e) => setNewGuarantor(p => ({ ...p, name: e.target.value }))} />
                 <input placeholder="Mobile" className={inputCls} value={newGuarantor.mobile} onChange={(e) => setNewGuarantor(p => ({ ...p, mobile: e.target.value }))} />
                 <input placeholder="Relationship" className={inputCls} value={newGuarantor.relationship} onChange={(e) => setNewGuarantor(p => ({ ...p, relationship: e.target.value }))} />
                 <input type="number" placeholder="Amount" className={inputCls} value={newGuarantor.guaranteedAmount} onChange={(e) => setNewGuarantor(p => ({ ...p, guaranteedAmount: e.target.value }))} />
-                <button onClick={addGuarantor} className="col-span-4 py-2 text-xs font-bold bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 border border-indigo-200 rounded-xl hover:bg-indigo-100 cursor-pointer flex items-center justify-center gap-1.5"><Plus className="w-3.5 h-3.5" /> Add Guarantor</button>
+                <button onClick={addGuarantor} className="sm:col-span-2 md:col-span-4 py-2 text-xs font-bold bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 border border-indigo-200 rounded-xl hover:bg-indigo-100 cursor-pointer flex items-center justify-center gap-1.5"><Plus className="w-3.5 h-3.5" /> Add Guarantor</button>
               </div>
             )}
           </CardWrapper>

@@ -22,7 +22,7 @@ export function EmptyState({
 }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center text-center p-8 md:p-12 border border-dashed rounded-2xl bg-slate-50/40 dark:bg-slate-950/20 border-slate-200 dark:border-slate-800/80 ${className}`}
+      className={`flex flex-col items-center justify-center text-center p-5 sm:p-8 md:p-12 border border-dashed rounded-2xl bg-slate-50/40 dark:bg-slate-950/20 border-slate-200 dark:border-slate-800/80 ${className}`}
     >
       <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-400 dark:text-slate-500 mb-4 ring-4 ring-slate-50 dark:ring-slate-900/30">
         <Icon className="w-6 h-6" />

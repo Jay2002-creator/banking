@@ -155,14 +155,15 @@ export default function CreateMemberPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
+      <div className="flex items-start gap-2.5 sm:gap-3">
         <button
           onClick={() => router.push('/dashboard/members')}
-          className="p-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all rounded-xl cursor-pointer text-slate-600 dark:text-slate-400"
+          className="p-2 mt-0.5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all rounded-xl cursor-pointer text-slate-600 dark:text-slate-400 shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
         <PageHeader
+          className="flex-1 min-w-0"
           title="Register New Member"
           subtitle="Add a new member profile. Fields with * are mandatory."
           breadcrumbs={[

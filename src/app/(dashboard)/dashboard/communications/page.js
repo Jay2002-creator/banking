@@ -222,11 +222,11 @@ export default function AdminCommunications() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-slate-50/50 dark:bg-slate-900/40 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-850">
-                      <th className="px-6 py-4">Recipient</th>
-                      <th className="px-6 py-4">Message Details</th>
-                      <th className="px-6 py-4 text-center">Channel</th>
-                      <th className="px-6 py-4 text-center">Status</th>
-                      <th className="px-6 py-4">Dispatched At</th>
+                      <th className="px-3.5 py-3 sm:px-6 sm:py-4">Recipient</th>
+                      <th className="px-3.5 py-3 sm:px-6 sm:py-4">Message Details</th>
+                      <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-center">Channel</th>
+                      <th className="px-3.5 py-3 sm:px-6 sm:py-4 text-center">Status</th>
+                      <th className="px-3.5 py-3 sm:px-6 sm:py-4">Dispatched At</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-900 text-xs">
@@ -234,7 +234,7 @@ export default function AdminCommunications() {
                       const dateStr = new Date(log.createdAt).toLocaleString('en-IN');
                       return (
                         <tr key={log._id} className="hover:bg-slate-50/40 dark:hover:bg-slate-900/10">
-                          <td className="px-6 py-4">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4">
                             <div className="font-bold text-slate-850 dark:text-slate-200">
                               {log.memberId?.fullName || 'System User'}
                             </div>
@@ -242,14 +242,14 @@ export default function AdminCommunications() {
                               {log.memberId?.memberNo || 'N/A'}
                             </div>
                           </td>
-                          <td className="px-6 py-4">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4">
                             <div className="font-semibold text-slate-750 dark:text-slate-300">{log.title}</div>
                             <div className="text-slate-500 dark:text-slate-400 mt-1 max-w-md">{log.message}</div>
                             <div className="text-[9px] text-slate-400 font-semibold uppercase mt-1 tracking-wider">
                               Category: {log.category} • Ref: {log.notificationNo}
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-center">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-center">
                             <span className="inline-flex items-center gap-1 font-bold text-[10px] text-slate-600 dark:text-slate-400">
                               {log.type === 'SMS' && <Phone className="w-3 h-3 text-indigo-500" />}
                               {log.type === 'EMAIL' && <Mail className="w-3 h-3 text-emerald-500" />}
@@ -257,7 +257,7 @@ export default function AdminCommunications() {
                               {log.type}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-center">
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-center">
                             <span className={`text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                               log.status === 'sent' || log.status === 'read'
                                 ? 'bg-emerald-500/10 text-emerald-450'
@@ -268,7 +268,7 @@ export default function AdminCommunications() {
                               {log.status}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-slate-450 dark:text-slate-500 font-semibold">{dateStr}</td>
+                          <td className="px-3.5 py-3 sm:px-6 sm:py-4 text-slate-450 dark:text-slate-500 font-semibold">{dateStr}</td>
                         </tr>
                       );
                     })}
@@ -300,7 +300,7 @@ export default function AdminCommunications() {
         )}
 
         {activeTab === 'send' && (
-          <div className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 dark:divide-slate-850">
+          <div className="p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 dark:divide-slate-850">
             {/* Form 1: Individual Message */}
             <div className="space-y-6 pb-6 md:pb-0">
               <div>

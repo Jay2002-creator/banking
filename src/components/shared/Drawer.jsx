@@ -54,14 +54,14 @@ export function Drawer({
       />
 
       {/* Slide-out block wrapper */}
-      <div className="absolute inset-y-0 right-0 pl-10 max-w-full flex">
+      <div className="absolute inset-y-0 right-0 pl-6 sm:pl-10 max-w-full flex">
         <div
           className={`w-screen max-w-md bg-white dark:bg-slate-950 border-l border-slate-200/90 dark:border-slate-800/80 shadow-2xl flex flex-col transition-transform duration-300 ease-out transform ${
             isOpen ? 'translate-x-0' : 'translate-x-full'
           } ${className}`}
         >
-          <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+          <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-100 dark:border-slate-800/60 flex items-center justify-between gap-3">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight truncate">
               {title}
             </h3>
             <button
@@ -74,7 +74,7 @@ export function Drawer({
             </button>
           </div>
 
-          <div className="flex-1 px-6 py-5 overflow-y-auto">
+          <div className="flex-1 px-4 py-3.5 sm:px-6 sm:py-5 overflow-y-auto">
             {children}
           </div>
         </div>

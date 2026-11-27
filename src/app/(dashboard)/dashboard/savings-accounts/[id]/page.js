@@ -384,14 +384,15 @@ export default function SavingsAccountHubPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-start gap-2.5 sm:gap-3">
         <button
           onClick={() => router.push('/dashboard/savings-accounts')}
-          className="p-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all rounded-xl cursor-pointer text-slate-650"
+          className="p-2 mt-0.5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all rounded-xl cursor-pointer text-slate-650 shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
         <PageHeader
+          className="flex-1 min-w-0"
           title={`Workspace Hub: ${account.accountNo}`}
           subtitle={`Member: ${account.memberId?.fullName || 'N/A'} • Branch: ${account.branchId?.branchName || 'N/A'}`}
           breadcrumbs={[
@@ -523,13 +524,13 @@ export default function SavingsAccountHubPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold transition-all cursor-pointer rounded-xl ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 text-xs font-bold transition-all cursor-pointer rounded-xl whitespace-nowrap ${
                   activeTab === tab.id 
                     ? 'bg-indigo-650 text-white shadow-sm shadow-indigo-650/15' 
                     : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900'
                 }`}
               >
-                <tab.icon className="w-3.5 h-3.5" />
+                <tab.icon className="w-3.5 h-3.5 shrink-0" />
                 {tab.label}
               </button>
             ))}

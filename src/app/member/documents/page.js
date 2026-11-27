@@ -42,25 +42,25 @@ export default function MemberDocuments() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Digital Document Locker</h1>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Digital Document Locker</h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Access verified KYC documents and download account statements or scheme certificates.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
         {/* Section 1: KYC Documents */}
         <div className="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm overflow-hidden">
-          <div className="px-6 py-5 border-b border-slate-250/50 dark:border-slate-800/60">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">KYC Verification Documents</h3>
+          <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-250/50 dark:border-slate-800/60">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">KYC Verification Documents</h3>
           </div>
 
           {(!docs?.kyc || docs.kyc.length === 0) ? (
-            <div className="p-8 text-center text-xs text-slate-500">No KYC documents registered. Contact branch operator.</div>
+            <div className="p-6 sm:p-8 text-center text-xs text-slate-500">No KYC documents registered. Contact branch operator.</div>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-900">
               {docs.kyc.map((doc) => (
-                <div key={doc._id} className="p-6 flex items-center justify-between hover:bg-slate-50/40 dark:hover:bg-slate-900/10">
+                <div key={doc._id} className="p-4 sm:p-6 flex items-center justify-between gap-3 hover:bg-slate-50/40 dark:hover:bg-slate-900/10">
                   <div className="flex items-center gap-3.5">
                     <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl">
                       <FileText className="w-5 h-5" />
@@ -102,16 +102,16 @@ export default function MemberDocuments() {
 
         {/* Section 2: Statements & Certificates */}
         <div className="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/80 dark:border-slate-800/60 shadow-sm overflow-hidden">
-          <div className="px-6 py-5 border-b border-slate-250/50 dark:border-slate-800/60">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Statements & Certificates</h3>
+          <div className="px-4 py-3.5 sm:px-6 sm:py-5 border-b border-slate-250/50 dark:border-slate-800/60">
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">Statements & Certificates</h3>
           </div>
 
           {(!docs?.statements || docs.statements.length === 0) ? (
-            <div className="p-8 text-center text-xs text-slate-500">No statements or certificates generated yet.</div>
+            <div className="p-6 sm:p-8 text-center text-xs text-slate-500">No statements or certificates generated yet.</div>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-900">
               {docs.statements.map((stmt) => (
-                <div key={stmt._id} className="p-6 flex items-center justify-between hover:bg-slate-50/40 dark:hover:bg-slate-900/10">
+                <div key={stmt._id} className="p-4 sm:p-6 flex items-center justify-between gap-3 hover:bg-slate-50/40 dark:hover:bg-slate-900/10">
                   <div className="flex items-center gap-3.5">
                     <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl">
                       <FileText className="w-5 h-5" />

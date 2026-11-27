@@ -254,10 +254,10 @@ export default function BudgetExpensesPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex gap-1.5 bg-slate-100/80 dark:bg-slate-900/40 p-1.5 rounded-xl border border-slate-200/50 dark:border-slate-850">
+        <div className="flex flex-wrap gap-1.5 bg-slate-100/80 dark:bg-slate-900/40 p-1 sm:p-1.5 rounded-xl border border-slate-200/50 dark:border-slate-850">
           <button
             onClick={() => setActiveTab('expenses')}
-            className={`px-4.5 py-2 text-xs font-extrabold rounded-lg transition-all cursor-pointer ${
+            className={`px-3 py-1.5 sm:px-4.5 sm:py-2 text-xs font-extrabold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'expenses'
                 ? 'bg-white dark:bg-slate-950 text-indigo-650 dark:text-indigo-400 shadow-sm'
                 : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-350'
@@ -267,7 +267,7 @@ export default function BudgetExpensesPage() {
           </button>
           <button
             onClick={() => setActiveTab('budgets')}
-            className={`px-4.5 py-2 text-xs font-extrabold rounded-lg transition-all cursor-pointer ${
+            className={`px-3 py-1.5 sm:px-4.5 sm:py-2 text-xs font-extrabold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'budgets'
                 ? 'bg-white dark:bg-slate-950 text-indigo-650 dark:text-indigo-400 shadow-sm'
                 : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-350'

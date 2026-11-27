@@ -342,23 +342,23 @@ export default function DepositSchemesPage() {
             return (
               <CardWrapper key={scheme._id} className="p-0 overflow-hidden">
                 <div
-                  className="flex items-center justify-between px-5 py-4 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"
+                  className="flex items-center justify-between gap-3 px-3.5 py-3 sm:px-5 sm:py-4 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all"
                   onClick={() => setExpandedId(isExpanded ? null : scheme._id)}
                 >
-                  <div className="flex items-center gap-4">
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center border ${colorClass}`}>
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center border shrink-0 ${colorClass}`}>
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-sm font-extrabold text-slate-900 dark:text-white">{scheme.schemeName}</span>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">{scheme.schemeName}</span>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-lg border ${colorClass}`}>{scheme.schemeType}</span>
                         <span className="font-mono text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-lg">{scheme.schemeCode}</span>
                       </div>
-                      <p className="text-xs text-slate-500 mt-0.5">{scheme.description || 'No description provided'}</p>
+                      <p className="text-xs text-slate-500 mt-0.5 truncate">{scheme.description || 'No description provided'}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-2.5 sm:gap-6 shrink-0">
                     <div className="text-right hidden md:block">
                       <p className="text-sm font-extrabold text-indigo-600">{scheme.interestRate}% p.a.</p>
                       <p className="text-[10px] text-slate-400 font-mono">{scheme.interestType} interest</p>
@@ -384,8 +384,8 @@ export default function DepositSchemesPage() {
                 </div>
 
                 {isExpanded && (
-                  <div className="px-5 pb-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
+                  <div className="px-3.5 pb-4 sm:px-5 sm:pb-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-3.5 sm:pt-4">
                       {[
                         { label: 'Interest Rate', value: `${scheme.interestRate}% p.a.` },
                         { label: 'Interest Type', value: scheme.interestType?.charAt(0).toUpperCase() + scheme.interestType?.slice(1) },

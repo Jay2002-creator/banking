@@ -79,14 +79,14 @@ export default function MemberDeposits() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Active Deposit Schemes & Certificates</h1>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Active Deposit Schemes & Certificates</h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Manage fixed, recurring, daily, and monthly interest deposits, and download maturity receipts.</p>
       </div>
 
       {/* Tabs list selector */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800">
+      <div className="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -94,7 +94,7 @@ export default function MemberDeposits() {
               setActiveTab(tab.id);
               setGeneratedCertificate(null);
             }}
-            className={`px-5 py-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-2.5 sm:px-5 sm:py-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === tab.id
                 ? 'border-indigo-650 text-indigo-650 dark:text-indigo-400'
                 : 'border-transparent text-slate-450 hover:text-slate-700'

@@ -198,11 +198,11 @@ export default function TransactionDetailPage() {
         title={`Transaction ${txn.transactionNo}`}
         subtitle={`Voucher Reference No: ${txn.referenceNo || 'None'}`}
         action={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {isPosted && (
               <Link
                 href={`/dashboard/receipts/transaction/${txn._id}`}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all cursor-pointer shadow-sm whitespace-nowrap"
               >
                 <Receipt className="w-4 h-4" />
                 Print Receipt
@@ -212,7 +212,7 @@ export default function TransactionDetailPage() {
               <button
                 onClick={handleCancel}
                 disabled={actionLoading}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-white dark:bg-slate-950 text-rose-600 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-rose-50/50 dark:hover:bg-rose-950/20 transition-all cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold bg-white dark:bg-slate-950 text-rose-600 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-rose-50/50 dark:hover:bg-rose-950/20 transition-all cursor-pointer shadow-sm whitespace-nowrap"
               >
                 Cancel Request
               </button>
@@ -221,7 +221,7 @@ export default function TransactionDetailPage() {
               <button
                 onClick={handleApprove}
                 disabled={actionLoading}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all cursor-pointer shadow-md shadow-indigo-600/10"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all cursor-pointer shadow-md shadow-indigo-600/10 whitespace-nowrap"
               >
                 <ShieldCheck className="w-4 h-4" />
                 Authorize Transaction
@@ -230,7 +230,7 @@ export default function TransactionDetailPage() {
             {isPosted && (
               <button
                 onClick={() => setReversalOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-white dark:bg-slate-950 text-amber-600 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-amber-50/50 dark:hover:bg-amber-950/20 transition-all cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold bg-white dark:bg-slate-950 text-amber-600 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-amber-50/50 dark:hover:bg-amber-950/20 transition-all cursor-pointer shadow-sm whitespace-nowrap"
               >
                 <RotateCcw className="w-4 h-4" />
                 Request Reversal

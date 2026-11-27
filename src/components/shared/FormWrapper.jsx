@@ -33,18 +33,18 @@ export function FormWrapper({
   };
 
   return (
-    <form onSubmit={handleSubmit} className={`space-y-5 ${className}`}>
+    <form onSubmit={handleSubmit} className={`space-y-4 sm:space-y-5 ${className}`}>
       {/* Alert boundary for global API or schema validation errors */}
       {error && (
-        <div className="p-4 rounded-xl text-sm font-medium bg-rose-50 dark:bg-rose-950/20 text-rose-700 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 transition-all duration-300">
+        <div className="p-3 sm:p-4 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 dark:bg-rose-950/20 text-rose-700 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 transition-all duration-300">
           {error}
         </div>
       )}
 
-      <div className="space-y-4">{children}</div>
+      <div className="space-y-3.5 sm:space-y-4">{children}</div>
 
       {/* standard button operations layout */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800/60">
+      <div className="flex flex-wrap items-center justify-end gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-800/60">
         {onCancel && (
           <button
             type="button"
