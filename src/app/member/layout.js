@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   LayoutDashboard,
   Wallet,
@@ -82,12 +83,10 @@ export default function MemberLayout({ children }) {
         {/* Brand Logotype */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-900 shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-indigo-650 flex items-center justify-center shrink-0 text-white font-bold text-base shadow-sm shadow-indigo-550">
-              A
-            </div>
+            <Image src="/app-icon.png" alt="NCS Logo" width={32} height={32} className="w-8 h-8 rounded-lg object-contain bg-white shrink-0 shadow-xs" priority />
             {sidebarOpen && (
               <span className="font-bold text-white text-sm whitespace-nowrap tracking-wide animate-in fade-in duration-200">
-                APEX PORTAL
+                NOBLES PORTAL
               </span>
             )}
           </div>

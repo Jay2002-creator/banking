@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -183,9 +184,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
       {/* Brand logo */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
         <div className="flex items-center gap-2.5 overflow-hidden">
-          <div className="w-8 h-8 rounded-lg bg-indigo-650 flex items-center justify-center shrink-0 text-white font-bold text-base shadow-sm shadow-indigo-550">
-            N
-          </div>
+          <Image src="/app-icon.png" alt="NCS Logo" width={32} height={32} className="w-8 h-8 rounded-lg object-contain bg-white shrink-0 border border-slate-100 shadow-xs" priority />
           {isOpen && (
             <span className="font-bold text-slate-850 text-sm whitespace-nowrap tracking-wide animate-in fade-in duration-200">
               {APP_CONFIG.DISPLAY_NAME}

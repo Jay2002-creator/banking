@@ -1,5 +1,13 @@
-const CACHE_NAME = 'noble-pwa-static-v1';
-const STATIC_ASSETS = ['/manifest.webmanifest', '/app-icon.svg'];
+const CACHE_NAME = 'noble-pwa-static-v2';
+const STATIC_ASSETS = [
+  '/manifest.webmanifest',
+  '/app-icon.svg',
+  '/app-icon.png',
+  '/favicon.ico',
+  '/icon-192x192.png',
+  '/icon-512x512.png',
+  '/apple-touch-icon.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

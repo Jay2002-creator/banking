@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { APP_CONFIG } from '@/constants/app-config.js';
 
 /**
@@ -18,9 +19,14 @@ export default function AuthLayout({ children }) {
 
         {/* Top Logo */}
         <div className="flex items-center gap-3 relative z-10 select-none">
-          <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-600/20">
-            N
-          </div>
+          <Image
+            src="/app-icon.png"
+            alt="NCS Logo"
+            width={40}
+            height={40}
+            className="w-10 h-10 rounded-xl object-contain bg-white p-0.5 shadow-md shadow-indigo-600/20 shrink-0"
+            priority
+          />
           <span className="font-bold text-white text-lg tracking-wide">
             {APP_CONFIG.NAME}
           </span>
@@ -47,9 +53,14 @@ export default function AuthLayout({ children }) {
         <div className="w-full max-w-md bg-white dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800/80 shadow-xl rounded-2xl p-8 sm:p-10 transition-all animate-in fade-in zoom-in-95 duration-300">
           {/* Logo indicator shown only on mobile screen widths */}
           <div className="flex flex-col items-center justify-center lg:hidden mb-8 text-center select-none animate-in slide-in-from-top duration-300">
-            <div className="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl mb-3 shadow-sm">
-              N
-            </div>
+            <Image
+              src="/app-icon.png"
+              alt="NCS Logo"
+              width={64}
+              height={64}
+              className="w-16 h-16 rounded-2xl object-contain bg-white p-1 mb-3 shadow-md"
+              priority
+            />
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               {APP_CONFIG.NAME}
             </h2>
