@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noble-pwa-static-v2';
+const CACHE_NAME = 'noble-pwa-static-v3';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
   '/app-icon.svg',
@@ -34,26 +34,21 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || request.mode === 'navigate') return;
+  if (!STATIC_ASSETS.includes(url.pathname)) return;
 
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
 
-      return fetch(request).then((response) => {
-        if (!response || response.status !== 200) return response;
+      return fetch(request)
+        .then((response) => {
+          if (!response || response.status !== 200) return response;
 
-        const shouldCache =
-          url.pathname.startsWith('/_next/static/') ||
-          STATIC_ASSETS.includes(url.pathname);
-
-        if (shouldCache) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-
-        return response;
-      });
+          return response;
+        })
+        .catch(() => caches.match(request));
     })
   );
 });

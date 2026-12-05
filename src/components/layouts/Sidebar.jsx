@@ -11,7 +11,6 @@ import {
   Landmark,
   FileText,
   Settings,
-  ShieldCheck,
   ChevronLeft,
   ChevronDown,
   Briefcase,
@@ -50,7 +49,6 @@ const navigationGroups = [
     items: [
       { label: 'Members Directory', href: ROUTES.DASHBOARD.MEMBERS, icon: Users },
       { label: 'Member Registration', href: '/dashboard/members/create', icon: Users },
-      { label: 'KYC Verification', href: ROUTES.DASHBOARD.MEMBERS, icon: ShieldCheck },
       { label: 'Member Reports', href: ROUTES.DASHBOARD.MEMBER_REPORTS, icon: FileText },
     ]
   },

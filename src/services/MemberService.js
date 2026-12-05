@@ -4,6 +4,7 @@ import sequenceService from './SequenceService.js';
 import { createMemberSchema, updateMemberSchema } from '../schemas/member.schema.js';
 import { AppError } from '../utils/error-handler.js';
 import auditLogService from './AuditLogService.js';
+import Transaction from '../models/Transaction.js';
 import mongoose from 'mongoose';
 
 export class MemberService extends BaseService {
@@ -201,7 +202,7 @@ export class MemberService extends BaseService {
         auditContext.ua || 'Unknown'
       );
 
-      return updated;
+      return await memberRepository.findDetailById(id) || updated;
     } catch (error) {
       this.handleError(error, 'Failed to update member profile');
     }

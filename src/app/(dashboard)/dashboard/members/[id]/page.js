@@ -61,6 +61,50 @@ function formatMemberCategory(category) {
   return labels[category] || 'General';
 }
 
+function formatDateInput(value) {
+  if (!value) return '';
+  if (typeof value === 'string') return value.slice(0, 10);
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? '' : parsed.toISOString().slice(0, 10);
+}
+
+function formatSafeDate(value, fallback = 'N/A') {
+  if (!value) return fallback;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? fallback : parsed.toLocaleDateString();
+}
+
+function buildEditFormData(m = {}) {
+  return {
+    memberNo: m?.memberNo || '',
+    fullName: m?.fullName || '',
+    fatherName: m?.fatherName || '',
+    motherName: m?.motherName || '',
+    spouseName: m?.spouseName || '',
+    dateOfBirth: formatDateInput(m?.dateOfBirth),
+    gender: m?.gender || 'MALE',
+    mobile: m?.mobile || '',
+    alternateMobile: m?.alternateMobile || '',
+    email: m?.email || '',
+    occupation: m?.occupation || '',
+    annualIncome: m?.annualIncome ?? '',
+    memberCategory: m?.memberCategory || 'general',
+    otherBankName: m?.otherBankName || '',
+    otherBankBranch: m?.otherBankBranch || '',
+    otherBankAccountNumber: m?.otherBankAccountNumber || '',
+    otherBankIfscCode: m?.otherBankIfscCode || '',
+    upiId: m?.upiId || '',
+    aadhaarNumber: m?.aadhaarNumber || '',
+    panNumber: m?.panNumber || '',
+    addressLine1: m?.addressLine1 || '',
+    addressLine2: m?.addressLine2 || '',
+    city: m?.city || '',
+    district: m?.district || '',
+    state: m?.state || '',
+    pincode: m?.pincode || '',
+  };
+}
+
 export default function MemberDetailPage() {
   const { id } = useParams();
   const router = useRouter();
@@ -134,7 +178,7 @@ export default function MemberDetailPage() {
       if (memberRes.ok) {
         const json = await memberRes.json();
         setMember(json.data);
-        setEditFormData(json.data);
+        setEditFormData(buildEditFormData(json.data));
       } else {
         throw new Error('Failed to load member profile');
       }
@@ -317,20 +361,41 @@ export default function MemberDetailPage() {
     e.preventDefault();
     setDetailsError(null);
     try {
+      const parsedIncome =
+        editFormData.annualIncome === '' || editFormData.annualIncome === null || editFormData.annualIncome === undefined
+          ? null
+          : Number(editFormData.annualIncome);
+      const payload = {
+        ...editFormData,
+        annualIncome: Number.isNaN(parsedIncome) ? null : parsedIncome,
+      };
+
       const res = await fetch(`/api/members/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(editFormData),
+        body: JSON.stringify(payload),
       });
-      const json = await res.json();
+      const text = await res.text();
+      let json = {};
+      try {
+        json = text ? JSON.parse(text) : {};
+      } catch {
+        throw new Error('Unexpected server response while saving member details.');
+      }
       if (!res.ok) {
-        throw new Error(json.error?.message || 'Failed to update demographics');
+        const fieldDetails = json.error?.details
+          ? Object.values(json.error.details).flat().filter(Boolean).join(', ')
+          : '';
+        throw new Error(fieldDetails || json.error?.message || 'Failed to update demographics');
+      }
+      if (!json?.data) {
+        throw new Error('Server returned an empty member record.');
       }
       setMember(json.data);
-      setEditFormData(json.data);
+      setEditFormData(buildEditFormData(json.data));
       setIsEditingDetails(false);
     } catch (err) {
-      setDetailsError(err.message);
+      setDetailsError(err.message || 'Failed to update member details');
     }
   };
 
@@ -393,15 +458,12 @@ export default function MemberDetailPage() {
   };
 
   const handleNomineeFieldChange = (index, field, value) => {
-    const updated = [...nomineesForm];
-    if (field === 'isPrimary' && value === true) {
-      // Clear other primary checkboxes
-      updated.forEach((nom, idx) => {
-        updated[idx].isPrimary = idx === index;
-      });
-    } else {
-      updated[index][field] = value;
-    }
+    const updated = nomineesForm.map((nom, idx) => {
+      if (field === 'isPrimary' && value === true) {
+        return { ...nom, isPrimary: idx === index };
+      }
+      return idx === index ? { ...nom, [field]: value } : nom;
+    });
     setNomineesForm(updated);
   };
 
@@ -581,7 +643,7 @@ export default function MemberDetailPage() {
               />
             ) : (
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-lg sm:text-xl uppercase shadow-inner border border-indigo-100 dark:border-indigo-900/20 shrink-0">
-                {member.fullName.charAt(0)}
+                {(member.fullName || 'M').charAt(0)}
               </div>
             )}
             <div className="min-w-0 flex-1">
@@ -594,7 +656,7 @@ export default function MemberDetailPage() {
               <p className="text-xs text-slate-450 dark:text-slate-500 font-mono mt-1">
                 Age: <span className="font-bold text-slate-750 dark:text-slate-350">{memberAge !== null ? `${memberAge} years` : 'N/A'}</span> • 
                 Contact: <span className="font-bold">{member.mobile || 'N/A'}</span> • 
-                Registered: <span className="font-bold">{new Date(member.membershipDate || member.createdAt).toLocaleDateString()}</span>
+                Registered: <span className="font-bold">{formatSafeDate(member.membershipDate || member.createdAt)}</span>
               </p>
             </div>
           </div>
@@ -656,8 +718,9 @@ export default function MemberDetailPage() {
             </h3>
             <button
               onClick={() => {
+                setDetailsError(null);
                 setIsEditingDetails(!isEditingDetails);
-                setEditFormData(member);
+                setEditFormData(buildEditFormData(member));
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-650 cursor-pointer whitespace-nowrap"
             >
@@ -697,7 +760,7 @@ export default function MemberDetailPage() {
               </div>
               <div>
                 <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Date of Birth</span>
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{new Date(member.dateOfBirth).toLocaleDateString()}</span>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{formatSafeDate(member.dateOfBirth)}</span>
               </div>
               <div>
                 <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Age</span>
@@ -759,7 +822,7 @@ export default function MemberDetailPage() {
               <div className="md:col-span-3 pb-3 border-b border-slate-100 dark:border-slate-800/60"></div>
               <div>
                 <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Aadhaar Number</span>
-                <span className="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">XXXX-XXXX-{member.aadhaarNumber.slice(-4)}</span>
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">{member.aadhaarNumber ? `XXXX-XXXX-${String(member.aadhaarNumber).slice(-4)}` : 'N/A'}</span>
               </div>
               <div>
                 <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">PAN Number</span>
@@ -792,7 +855,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Full Name</label>
                   <input
                     type="text"
-                    value={editFormData.fullName}
+                    value={editFormData.fullName || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, fullName: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -802,7 +865,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">{"Father's Name"}</label>
                   <input
                     type="text"
-                    value={editFormData.fatherName}
+                    value={editFormData.fatherName || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, fatherName: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -812,7 +875,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">{"Mother's Name"}</label>
                   <input
                     type="text"
-                    value={editFormData.motherName}
+                    value={editFormData.motherName || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, motherName: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -822,7 +885,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Date of Birth</label>
                   <input
                     type="date"
-                    value={editFormData.dateOfBirth?.slice(0, 10)}
+                    value={formatDateInput(editFormData.dateOfBirth)}
                     onChange={(e) => setEditFormData({ ...editFormData, dateOfBirth: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -831,7 +894,7 @@ export default function MemberDetailPage() {
                 <div>
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Gender</label>
                   <select
-                    value={editFormData.gender}
+                    value={editFormData.gender || 'MALE'}
                     onChange={(e) => setEditFormData({ ...editFormData, gender: e.target.value })}
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
                   >
@@ -844,7 +907,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Mobile</label>
                   <input
                     type="text"
-                    value={editFormData.mobile}
+                    value={editFormData.mobile || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, mobile: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750 font-mono"
@@ -872,8 +935,8 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Annual Income</label>
                   <input
                     type="number"
-                    value={editFormData.annualIncome || 0}
-                    onChange={(e) => setEditFormData({ ...editFormData, annualIncome: parseFloat(e.target.value) })}
+                    value={editFormData.annualIncome ?? ''}
+                    onChange={(e) => setEditFormData({ ...editFormData, annualIncome: e.target.value === '' ? '' : Number(e.target.value) })}
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750 font-mono"
                   />
                 </div>
@@ -941,7 +1004,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Aadhaar</label>
                   <input
                     type="text"
-                    value={editFormData.aadhaarNumber}
+                    value={editFormData.aadhaarNumber || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, aadhaarNumber: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750 font-mono"
@@ -961,7 +1024,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Address Line 1</label>
                   <input
                     type="text"
-                    value={editFormData.addressLine1}
+                    value={editFormData.addressLine1 || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, addressLine1: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -980,7 +1043,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">City</label>
                   <input
                     type="text"
-                    value={editFormData.city}
+                    value={editFormData.city || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, city: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -990,7 +1053,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">District</label>
                   <input
                     type="text"
-                    value={editFormData.district}
+                    value={editFormData.district || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, district: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -1000,7 +1063,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">State</label>
                   <input
                     type="text"
-                    value={editFormData.state}
+                    value={editFormData.state || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, state: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750"
@@ -1010,7 +1073,7 @@ export default function MemberDetailPage() {
                   <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Pincode</label>
                   <input
                     type="text"
-                    value={editFormData.pincode}
+                    value={editFormData.pincode || ''}
                     onChange={(e) => setEditFormData({ ...editFormData, pincode: e.target.value })}
                     required
                     className="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-slate-750 font-mono"
@@ -1165,7 +1228,7 @@ export default function MemberDetailPage() {
                       <label className="block text-[10px] font-bold text-slate-450 uppercase mb-1">Date of Birth</label>
                       <input
                         type="date"
-                        value={nom.dateOfBirth?.slice(0, 10)}
+                        value={formatDateInput(nom.dateOfBirth)}
                         onChange={(e) => handleNomineeFieldChange(idx, 'dateOfBirth', e.target.value)}
                         className="w-full px-3 py-1.5 text-xs border border-slate-200 dark:border-slate-800 rounded-lg"
                         required
