@@ -1,6 +1,14 @@
 import { z } from 'zod';
 import { objectIdSchema, dateSchema } from './common/index.js';
 
+export const savingsAccountNoSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(/^[A-Z0-9][A-Z0-9\-_/]{1,39}$/, {
+    message: 'Savings account number must be 2–40 characters (letters, numbers, -, _, /)',
+  });
+
 export const openSavingsAccountSchema = z.object({
   memberId: objectIdSchema,
   branchId: objectIdSchema,
@@ -9,6 +17,13 @@ export const openSavingsAccountSchema = z.object({
   paymentMode: z.enum(['CASH', 'TRANSFER', 'CHEQUE', 'UPI', 'RTGS', 'ONLINE']).optional().default('CASH'),
   interestRate: z.number().nonnegative('Interest rate cannot be negative').optional(),
   minimumBalance: z.number().nonnegative('Minimum balance cannot be negative').optional(),
+  accountNoType: z.enum(['auto', 'manual']).optional().default('auto'),
+  manualAccountNo: z.string().trim().optional().nullable(),
+  accountNo: savingsAccountNoSchema.optional().nullable(),
+});
+
+export const updateSavingsAccountNoSchema = z.object({
+  accountNo: savingsAccountNoSchema,
 });
 
 export const savingsDepositSchema = z.object({
@@ -47,7 +62,9 @@ export const savingsInterestPostSchema = z.object({
 });
 
 export default {
+  savingsAccountNoSchema,
   openSavingsAccountSchema,
+  updateSavingsAccountNoSchema,
   savingsDepositSchema,
   savingsWithdrawalSchema,
   savingsFreezeSchema,

@@ -159,6 +159,10 @@ export default function MemberDetailPage() {
   // Savings Accounts tab state
   const [savingsAccounts, setSavingsAccounts] = useState([]);
   const [savingsLoading, setSavingsLoading] = useState(false);
+  const [editingSavingsId, setEditingSavingsId] = useState(null);
+  const [editingSavingsNo, setEditingSavingsNo] = useState('');
+  const [savingsNoSaving, setSavingsNoSaving] = useState(false);
+  const [savingsNoError, setSavingsNoError] = useState(null);
 
   // Loans tab state
   const [loans, setLoans] = useState([]);
@@ -355,6 +359,33 @@ export default function MemberDetailPage() {
     if (activeTab === 'audit') fetchAudits();
     if (activeTab === 'deposits') fetchDeposits();
   }, [activeTab, fetchNominees, fetchDocuments, fetchShares, fetchFees, fetchSavingsAccounts, fetchLoansAndApplications, fetchAudits, fetchDeposits]);
+
+  // Update Savings Account Number
+  const handleUpdateSavingsAccountNo = async (accountId) => {
+    setSavingsNoSaving(true);
+    setSavingsNoError(null);
+    try {
+      const res = await fetch(`/api/savings-accounts/${accountId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accountNo: editingSavingsNo }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        const details = json.error?.details
+          ? Object.values(json.error.details).flat().filter(Boolean).join(', ')
+          : '';
+        throw new Error(details || json.error?.message || 'Failed to update savings account number');
+      }
+      setSavingsAccounts((prev) => prev.map((a) => (a._id === accountId ? json.data : a)));
+      setEditingSavingsId(null);
+      fetchAudits();
+    } catch (err) {
+      setSavingsNoError(err.message);
+    } finally {
+      setSavingsNoSaving(false);
+    }
+  };
 
   // Update Member Demographics
   const handleUpdateDetails = async (e) => {
@@ -1585,33 +1616,96 @@ export default function MemberDetailPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {savingsAccounts.map((acc) => (
-                <div key={acc._id} className="p-5 border border-slate-150 dark:border-slate-850 bg-slate-50/50 dark:bg-slate-900/30 rounded-2xl relative space-y-3.5 hover:shadow-sm transition-all duration-200">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <p className="font-extrabold text-xs text-slate-850 dark:text-slate-150 font-mono tracking-wide">{acc.accountNo}</p>
-                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">{acc.accountType} Account</p>
+              {savingsAccounts.map((acc) => {
+                const isEditingAcc = editingSavingsId === acc._id;
+                return (
+                  <div key={acc._id} className="p-4 sm:p-5 border border-slate-150 dark:border-slate-850 bg-slate-50/50 dark:bg-slate-900/30 rounded-2xl relative space-y-3.5 hover:shadow-sm transition-all duration-200">
+                    <div className="flex flex-wrap justify-between items-start gap-2">
+                      <div className="min-w-0 flex-1">
+                        {!isEditingAcc ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="font-extrabold text-xs text-slate-850 dark:text-slate-150 font-mono tracking-wide">{acc.accountNo}</p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingSavingsId(acc._id);
+                                setEditingSavingsNo(acc.accountNo || '');
+                                setSavingsNoError(null);
+                              }}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-950 cursor-pointer"
+                            >
+                              <Edit className="w-2.5 h-2.5" />
+                              Edit
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <input
+                                type="text"
+                                value={editingSavingsNo}
+                                onChange={(e) => setEditingSavingsNo(e.target.value.toUpperCase())}
+                                className="px-2.5 py-1 text-xs font-mono uppercase border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 w-44"
+                                placeholder="e.g. SAV-2026-000105"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleUpdateSavingsAccountNo(acc._id)}
+                                disabled={savingsNoSaving}
+                                className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold bg-indigo-650 hover:bg-indigo-700 text-white rounded-lg cursor-pointer disabled:opacity-50"
+                              >
+                                <Save className="w-2.5 h-2.5" />
+                                {savingsNoSaving ? 'Saving...' : 'Save'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingSavingsId(null);
+                                  setSavingsNoError(null);
+                                }}
+                                className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold border border-slate-200 dark:border-slate-800 rounded-lg text-slate-500 hover:bg-white dark:hover:bg-slate-950 cursor-pointer"
+                              >
+                                <X className="w-2.5 h-2.5" />
+                                Cancel
+                              </button>
+                            </div>
+                            {savingsNoError && (
+                              <p className="text-[10px] font-semibold text-rose-600">{savingsNoError}</p>
+                            )}
+                          </div>
+                        )}
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">{acc.accountType} Account</p>
+                      </div>
+                      <StatusBadge status={acc.status} />
                     </div>
-                    <StatusBadge status={acc.status} />
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-3 text-xs border-t border-b border-slate-100 dark:border-slate-800/60 py-3 font-mono">
-                    <div>
-                      <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-wide">Available Balance</span>
-                      <span className="font-extrabold text-slate-850 dark:text-slate-100 text-sm">₹{acc.availableBalance?.toLocaleString() || '0.00'}</span>
-                    </div>
-                    <div>
-                      <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-wide">Interest Rate</span>
-                      <span className="font-bold text-indigo-600 dark:text-indigo-400">{acc.interestRate}% p.a.</span>
-                    </div>
-                  </div>
 
-                  <div className="flex justify-between items-center text-[10px] text-slate-450 dark:text-slate-500">
-                    <span>Opening Date: {new Date(acc.openingDate).toLocaleDateString()}</span>
-                    <span>Min Balance: ₹{acc.minimumBalance || 1000}</span>
+                    <div className="grid grid-cols-2 gap-3 text-xs border-t border-b border-slate-100 dark:border-slate-800/60 py-3 font-mono">
+                      <div>
+                        <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-wide">Available Balance</span>
+                        <span className="font-extrabold text-slate-850 dark:text-slate-100 text-sm">₹{acc.availableBalance?.toLocaleString() || '0.00'}</span>
+                      </div>
+                      <div>
+                        <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-wide">Interest Rate</span>
+                        <span className="font-bold text-indigo-600 dark:text-indigo-400">{acc.interestRate}% p.a.</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap justify-between items-center gap-2 text-[10px] text-slate-450 dark:text-slate-500">
+                      <span>Opening Date: {formatSafeDate(acc.openingDate)}</span>
+                      <div className="flex items-center gap-3">
+                        <span>Min Balance: ₹{acc.minimumBalance || 1000}</span>
+                        <button
+                          type="button"
+                          onClick={() => router.push(`/dashboard/savings-accounts/${acc._id}`)}
+                          className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline cursor-pointer"
+                        >
+                          Open Workspace →
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </CardWrapper>

@@ -26,7 +26,10 @@ import {
   Info,
   ChevronRight,
   Printer,
-  Percent
+  Percent,
+  Edit,
+  Save,
+  X
 } from 'lucide-react';
 
 import CardWrapper from '@/components/shared/CardWrapper.jsx';
@@ -43,6 +46,12 @@ export default function SavingsAccountHubPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('summary');
   const [errorMsg, setErrorMsg] = useState(null);
+
+  // Edit Account Number State
+  const [isEditingAccountNo, setIsEditingAccountNo] = useState(false);
+  const [editAccountNo, setEditAccountNo] = useState('');
+  const [accountNoSaving, setAccountNoSaving] = useState(false);
+  const [accountNoError, setAccountNoError] = useState(null);
 
   // Freeze Modal State
   const [freezeOpen, setFreezeOpen] = useState(false);
@@ -282,6 +291,33 @@ export default function SavingsAccountHubPage() {
       alert(e.message);
     } finally {
       setCloseLoading(false);
+    }
+  };
+
+  // Update Account Number Submit
+  const handleUpdateAccountNo = async (e) => {
+    e.preventDefault();
+    setAccountNoSaving(true);
+    setAccountNoError(null);
+    try {
+      const res = await fetch(`/api/savings-accounts/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accountNo: editAccountNo }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        const details = json.error?.details
+          ? Object.values(json.error.details).flat().filter(Boolean).join(', ')
+          : '';
+        throw new Error(details || json.error?.message || 'Failed to update account number');
+      }
+      setAccount(json.data);
+      setIsEditingAccountNo(false);
+    } catch (err) {
+      setAccountNoError(err.message);
+    } finally {
+      setAccountNoSaving(false);
     }
   };
 
@@ -548,7 +584,58 @@ export default function SavingsAccountHubPage() {
                 <div className="space-y-4">
                   <div>
                     <span className="text-xs font-bold text-slate-450 dark:text-slate-500 block mb-1">Account Number</span>
-                    <p className="font-mono text-sm font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 px-3 py-1.5 rounded-lg inline-block">{account.accountNo}</p>
+                    {!isEditingAccountNo ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="font-mono text-sm font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 px-3 py-1.5 rounded-lg inline-block">{account.accountNo}</p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditAccountNo(account.accountNo || '');
+                            setAccountNoError(null);
+                            setIsEditingAccountNo(true);
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 cursor-pointer"
+                        >
+                          <Edit className="w-3 h-3" />
+                          Edit
+                        </button>
+                      </div>
+                    ) : (
+                      <form onSubmit={handleUpdateAccountNo} className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <input
+                            type="text"
+                            value={editAccountNo}
+                            onChange={(e) => setEditAccountNo(e.target.value.toUpperCase())}
+                            required
+                            className="px-3 py-1.5 text-xs font-mono uppercase border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
+                            placeholder="e.g. SAV-2026-000105"
+                          />
+                          <button
+                            type="submit"
+                            disabled={accountNoSaving}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-indigo-650 hover:bg-indigo-700 text-white rounded-lg cursor-pointer disabled:opacity-50"
+                          >
+                            <Save className="w-3 h-3" />
+                            {accountNoSaving ? 'Saving...' : 'Save'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsEditingAccountNo(false);
+                              setAccountNoError(null);
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 cursor-pointer"
+                          >
+                            <X className="w-3 h-3" />
+                            Cancel
+                          </button>
+                        </div>
+                        {accountNoError && (
+                          <p className="text-xs text-rose-600 font-semibold">{accountNoError}</p>
+                        )}
+                      </form>
+                    )}
                   </div>
                   <div>
                     <span className="text-xs font-bold text-slate-450 dark:text-slate-500 block">Member Reference</span>

@@ -58,6 +58,8 @@ export default function CreateMemberPage() {
     autoChargeFee: true,
     memberNoType: 'auto',
     manualMemberNo: '',
+    savingsAccountNoType: 'auto',
+    manualSavingsAccountNo: '',
   });
 
   const [nextAutoCode, setNextAutoCode] = useState('');
@@ -295,6 +297,63 @@ export default function CreateMemberPage() {
                 />
                 {fieldErrors.manualMemberNo && (
                   <p className="mt-1 text-xs text-rose-600">{fieldErrors.manualMemberNo}</p>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-slate-100 dark:border-slate-850">
+            <div>
+              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-2">
+                Savings Account Number *
+              </label>
+              <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-3">
+                <label className="flex items-center gap-2 cursor-pointer select-none text-sm text-slate-700 dark:text-slate-300">
+                  <input
+                    type="radio"
+                    name="savingsAccountNoType"
+                    value="auto"
+                    checked={formData.savingsAccountNoType === 'auto'}
+                    onChange={handleChange}
+                    className="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500"
+                  />
+                  <span>Auto-generate (SAV-YYYY-XXXXXX)</span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer select-none text-sm text-slate-700 dark:text-slate-300">
+                  <input
+                    type="radio"
+                    name="savingsAccountNoType"
+                    value="manual"
+                    checked={formData.savingsAccountNoType === 'manual'}
+                    onChange={handleChange}
+                    className="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500"
+                  />
+                  <span>Manual Entry</span>
+                </label>
+              </div>
+            </div>
+
+            {formData.savingsAccountNoType === 'manual' && (
+              <div>
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-2">
+                  Custom Savings Account Number *
+                </label>
+                <input
+                  type="text"
+                  name="manualSavingsAccountNo"
+                  value={formData.manualSavingsAccountNo}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      manualSavingsAccountNo: e.target.value.toUpperCase(),
+                    }))
+                  }
+                  required
+                  placeholder="e.g. SAV-2026-000105 or SB-1005"
+                  className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 outline-none focus:ring-2 focus:ring-indigo-550/20 focus:border-indigo-600 transition-all font-mono uppercase"
+                />
+                {fieldErrors.manualSavingsAccountNo && (
+                  <p className="mt-1 text-xs text-rose-600">{fieldErrors.manualSavingsAccountNo}</p>
                 )}
               </div>
             )}

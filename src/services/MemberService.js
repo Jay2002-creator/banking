@@ -41,7 +41,13 @@ export class MemberService extends BaseService {
       const { autoChargeFee, ...memberData } = data;
 
       // Validate Zod schema
-      const { memberNoType, manualMemberNo, ...validatedFields } = this.validate(createMemberSchema, memberData);
+      const {
+        memberNoType,
+        manualMemberNo,
+        savingsAccountNoType,
+        manualSavingsAccountNo,
+        ...validatedFields
+      } = this.validate(createMemberSchema, memberData);
 
       // Duplicate detection
       const duplicateQuery = {
@@ -114,6 +120,8 @@ export class MemberService extends BaseService {
           branchId: validatedFields.branchId.toString(),
           accountType: 'regular',
           openingDeposit: 0,
+          accountNoType: savingsAccountNoType || 'auto',
+          manualAccountNo: manualSavingsAccountNo || null,
         },
         userId,
         true, // isAutoCreate

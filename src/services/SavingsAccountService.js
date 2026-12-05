@@ -3,13 +3,31 @@ import savingsAccountRepository from '../repositories/SavingsAccountRepository.j
 import sequenceService from './SequenceService.js';
 import transactionService from './TransactionService.js';
 import auditLogService from './AuditLogService.js';
-import { openSavingsAccountSchema, savingsFreezeSchema, savingsUnfreezeSchema, savingsCloseSchema } from '../schemas/savings.schema.js';
+import {
+  openSavingsAccountSchema,
+  updateSavingsAccountNoSchema,
+  savingsFreezeSchema,
+  savingsUnfreezeSchema,
+  savingsCloseSchema,
+} from '../schemas/savings.schema.js';
+import Transaction from '../models/Transaction.js';
+import DigitalStatement from '../models/DigitalStatement.js';
 import { AppError } from '../utils/error-handler.js';
 import mongoose from 'mongoose';
 
 export class SavingsAccountService extends BaseService {
   constructor() {
     super(savingsAccountRepository);
+  }
+
+  normalizeAccountNo(value) {
+    const cleanValue = String(value || '').trim().toUpperCase();
+    if (!/^[A-Z0-9][A-Z0-9\-_/]{1,39}$/.test(cleanValue)) {
+      throw AppError.validation(
+        'Savings account number must be 2–40 characters (letters, numbers, -, _, /).'
+      );
+    }
+    return cleanValue;
   }
 
   /**
@@ -66,8 +84,21 @@ export class SavingsAccountService extends BaseService {
         }
       }
 
-      // 3. Generate account number SAV-YYYY-XXXXXX atomically
-      const accountNo = await sequenceService.generateSequence('SAV', validatedData.branchId, session);
+      // 3. Generate or validate manual account number
+      let accountNo;
+      const requestedManualNo = validatedData.manualAccountNo || validatedData.accountNo;
+      if (validatedData.accountNoType === 'manual' || requestedManualNo) {
+        if (!requestedManualNo) {
+          throw AppError.validation('Manual savings account number is required when manual entry is selected.');
+        }
+        accountNo = this.normalizeAccountNo(requestedManualNo);
+        const existingAccount = await mongoose.model('SavingsAccount').findOne({ accountNo }).session(session);
+        if (existingAccount) {
+          throw AppError.conflict(`Savings account number ${accountNo} already exists.`);
+        }
+      } else {
+        accountNo = await sequenceService.generateSequence('SAV', validatedData.branchId, session);
+      }
 
       // 4. Create the savings account
       const accountPayload = {
@@ -131,6 +162,72 @@ export class SavingsAccountService extends BaseService {
     }
 
     return account;
+  }
+
+  /**
+   * Update a savings account number and sync linked references.
+   */
+  async updateAccountNumber(id, data, userId, auditContext = {}) {
+    const validated = this.validate(updateSavingsAccountNoSchema, data);
+    const newAccountNo = this.normalizeAccountNo(validated.accountNo);
+
+    const session = await mongoose.startSession();
+    session.startTransaction();
+    try {
+      const SavingsAccountModel = mongoose.model('SavingsAccount');
+      const account = await SavingsAccountModel.findById(id).session(session);
+      if (!account) {
+        throw AppError.notFound('Savings account not found');
+      }
+
+      const oldAccountNo = account.accountNo;
+      if (newAccountNo !== oldAccountNo) {
+        const duplicate = await SavingsAccountModel.findOne({
+          accountNo: newAccountNo,
+          _id: { $ne: id },
+        }).session(session);
+        if (duplicate) {
+          throw AppError.conflict(`Savings account number ${newAccountNo} already exists.`);
+        }
+
+        account.accountNo = newAccountNo;
+        account.updatedBy = userId;
+        await account.save({ session });
+
+        await Transaction.updateMany(
+          { accountType: 'savings', accountId: oldAccountNo },
+          { $set: { accountId: newAccountNo, updatedBy: userId } },
+          { session }
+        );
+
+        await DigitalStatement.updateMany(
+          { accountType: 'savings', accountId: oldAccountNo },
+          { $set: { accountId: newAccountNo, updatedBy: userId } },
+          { session }
+        );
+
+        await auditLogService.logAction(
+          userId,
+          'SAVINGS',
+          'UPDATE_ACCOUNT_NO',
+          'SavingsAccount',
+          account._id,
+          { accountNo: oldAccountNo },
+          { accountNo: newAccountNo },
+          auditContext.ip || '127.0.0.1',
+          auditContext.ua || 'Unknown'
+        );
+      }
+
+      await session.commitTransaction();
+      session.endSession();
+
+      return await this.repository.findDetailById(id);
+    } catch (error) {
+      await session.abortTransaction();
+      session.endSession();
+      this.handleError(error, 'Failed to update savings account number');
+    }
   }
 
   /**

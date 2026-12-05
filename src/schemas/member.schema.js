@@ -70,6 +70,8 @@ export const createMemberSchema = z.object({
   remarks: z.string().trim().optional().nullable(),
   memberNoType: z.enum(['auto', 'manual']).optional().default('auto'),
   manualMemberNo: z.string().trim().optional().nullable(),
+  savingsAccountNoType: z.enum(['auto', 'manual']).optional().default('auto'),
+  manualSavingsAccountNo: z.string().trim().optional().nullable(),
 });
 
 export const updateMemberSchema = createMemberSchema
